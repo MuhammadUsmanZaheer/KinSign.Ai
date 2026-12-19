@@ -1,0 +1,100 @@
+import 'package:flutter/material.dart';
+
+/// Colours sampled from the KinSign AI design screens.
+///
+/// The designs were made by different team members, so some screens use
+/// slightly different shades of the same colour. Each group notes where it is
+/// used so screens stay faithful to their design.
+abstract final class AppColors {
+  // Backgrounds
+  static const Color cream = Color(0xFFFCF7F1);
+  static const Color creamWelcome = Color(0xFFFFF9EF);
+  static const Color white = Color(0xFFFFFFFF);
+
+  // Text: dark browns
+  /// Nunito screens (Welcome, Onboarding 1, Select Role, SOS Setup).
+  static const Color brown = Color(0xFF503F38);
+
+  /// Inter screens (Onboarding 3, Sign In, Create Account).
+  static const Color brownInter = Color(0xFF48342D);
+
+  /// Onboarding 2, Guardian Setup, and dark button labels.
+  static const Color brownDeep = Color(0xFF392820);
+
+  /// Outfit screens (Forgot Password, Consent).
+  static const Color ink = Color(0xFF22160D);
+
+  // Text: muted
+  static const Color muted = Color(0xFF7E7169);
+  static const Color mutedInter = Color(0xFF7D6B61);
+  static const Color mutedDeep = Color(0xFF7E7065);
+  static const Color mutedOutfit = Color(0xFF5A534D);
+  static const Color slate = Color(0xFF667D8D);
+  static const Color tagline = Color(0xFF86768F);
+
+  // Brand / actions
+  static const Color terracotta = Color(0xFFDE795D);
+  static const Color peach = Color(0xFFF2BAA3);
+  static const Color peachWelcome = Color(0xFFF3B69A);
+  static const Color link = Color(0xFF854A38);
+  static const Color linkNavy = Color(0xFF394B61);
+  static const Color linkBlue = Color(0xFF34507A);
+  static const Color sosRed = Color(0xFFE73847);
+  static const Color success = Color(0xFF7EA67A);
+  static const Color successBg = Color(0xFFE9F3E8);
+
+  // Inputs and cards
+  static const Color fieldFill = Color(0xFFFFFCF7);
+  static const Color fieldBorder = Color(0xFFDFD5CC);
+  static const Color softFieldFill = Color(0xFFFEFAF7);
+  static const Color softHint = Color(0xFF959E8B);
+  static const Color lineLight = Color(0xFFE6E4DF);
+  static const Color cardBorder = Color(0xFFEBE4DA);
+
+  // Welcome illustration dots (drawn into the cropped artwork)
+  static const Color dotLilac = Color(0xFFC5B8D4);
+
+  // Onboarding page indicators
+  static const Color dotSlateActive = Color(0xFF647F92);
+  static const Color dotSlateInactive = Color(0xFFD6DFE4);
+  static const Color dotInactive = Color(0xFFD8D3CD);
+
+  // Select Role cards
+  static const Color roleDeaf = Color(0xFFE69985);
+  static const Color roleMute = Color(0xFFAECDE1);
+  static const Color roleGuardian = Color(0xFFCF9EDF);
+
+  // Consent screen
+  static const Color badgeBg = Color(0xFFF6DBCF);
+  static const Color badgeText = Color(0xFF86492D);
+  static const Color consentCardBorder = Color(0xFFECEBE7);
+  static const Color iconCameraBg = Color(0xFFF7DCCB);
+  static const Color iconCamera = Color(0xFF9F5B3F);
+  static const Color iconLocationBg = Color(0xFFDDECF3);
+  static const Color iconLocation = Color(0xFF4B636D);
+  static const Color iconMicBg = Color(0xFFE9E3F1);
+  static const Color iconMic = Color(0xFF6B5B8C);
+  static const Color iconHelpBg = Color(0xFFE9F3E8);
+  static const Color iconHelp = Color(0xFF525E50);
+  static const Color toggleOn = Color(0xFF7DA67A);
+  static const Color toggleOff = Color(0xFFE6E1DB);
+  static const Color noticeBg = Color(0xFFF2ECE6);
+  static const Color noticeIcon = Color(0xFFA87B6A);
+  static const Color checkboxFill = Color(0xFF8B4A2B);
+
+  // Guardian Setup
+  static const Color avatarBg = Color(0xFFF5E4DA);
+  static const Color avatarDash = Color(0xFFC28F7B);
+  static const Color avatarPlus = Color(0xFF995B44);
+  static const Color outlineAccent = Color(0xFFA35940);
+  static const Color outlineBorder = Color(0xFFAB806E);
+  static const Color infoBg = Color(0xFFF2ECE0);
+  static const Color infoText = Color(0xFF6C5F4F);
+  static const Color infoIcon = Color(0xFF88654E);
+  static const Color inputFill = Color(0xFFFAF9F5);
+  static const Color inputBorder = Color(0xFFE2DBD1);
+  static const Color checkboxBorder = Color(0xFFB6A89D);
+  static const Color editBg = Color(0xFFF9EEE8);
+  static const Color editText = Color(0xFF85513C);
+  static const Color phoneIcon = Color(0xFF9A6A53);
+}
