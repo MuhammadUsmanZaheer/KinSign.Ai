@@ -10,7 +10,15 @@ import '../../features/contacts/presentation/screens/guardian_setup_screen.dart'
 import '../../features/home/presentation/screens/guardian_home_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/home/presentation/screens/main_shell.dart';
+import '../../features/learning/domain/learning_models.dart';
+import '../../features/learning/presentation/screens/badge_detail_screen.dart';
+import '../../features/learning/presentation/screens/course_levels_screen.dart';
 import '../../features/learning/presentation/screens/learn_screen.dart';
+import '../../features/learning/presentation/screens/lesson_screen.dart';
+import '../../features/learning/presentation/screens/practice_result_screen.dart';
+import '../../features/learning/presentation/screens/progress_screen.dart';
+import '../../features/learning/presentation/screens/quiz_result_screen.dart';
+import '../../features/learning/presentation/screens/quiz_screen.dart';
 import '../../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../../features/onboarding/presentation/screens/welcome_screen.dart';
 import '../../features/profile_settings/presentation/screens/consent_screen.dart';
@@ -40,6 +48,10 @@ export 'app_routes.dart';
 ///   22 -> Face-to-face (30)
 ///   Dashboard SOS card / icon -> SOS (Flow 4 placeholder)
 /// Pages pushed from the tabs (31, 30, SOS) cover the bottom bar.
+///
+/// Flow 3: Learn tab (14) -> course (32) -> lesson (16) -> AI practice (33)
+///   16 -> Next Lesson -> next 16, or the level quiz (20) after the last
+///   20 -> 34 Quiz Result -> 19 Progress -> 18 Badge Detail
 final appRouterProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: AppRoutes.welcome,
@@ -98,6 +110,48 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.faceToFace,
         builder: (context, state) => const FaceToFaceScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.course,
+        builder: (context, state) =>
+            CourseLevelsScreen(courseId: state.pathParameters['courseId']!),
+      ),
+      GoRoute(
+        path: AppRoutes.lesson,
+        builder: (context, state) => LessonScreen(
+          // A new key per lesson so "Next Lesson" starts fresh.
+          key: ValueKey(state.pathParameters['lessonId']),
+          courseId: state.pathParameters['courseId']!,
+          lessonId: state.pathParameters['lessonId']!,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.practice,
+        builder: (context, state) => PracticeResultScreen(
+          courseId: state.pathParameters['courseId']!,
+          lessonId: state.pathParameters['lessonId']!,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.quiz,
+        builder: (context, state) =>
+            QuizScreen(courseId: state.pathParameters['courseId']!),
+      ),
+      GoRoute(
+        path: AppRoutes.quizResult,
+        builder: (context, state) => QuizResultScreen(
+          courseId: state.pathParameters['courseId']!,
+          result: state.extra as QuizResult?,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.learningProgress,
+        builder: (context, state) => const ProgressScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.badge,
+        builder: (context, state) =>
+            BadgeDetailScreen(badgeId: state.pathParameters['badgeId']!),
       ),
       GoRoute(
         path: AppRoutes.sos,
