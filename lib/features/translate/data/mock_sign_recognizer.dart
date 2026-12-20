@@ -9,11 +9,18 @@ import '../domain/sign_recognizer.dart';
 /// app asks to sign again), then "I NEED WATER(61%) PLEASE". Each [start]
 /// continues where the last one stopped; after the end it starts over.
 class MockSignRecognizer implements SignRecognizer {
-  MockSignRecognizer({this.interval = const Duration(milliseconds: 1200)});
+  MockSignRecognizer({
+    this.interval = const Duration(milliseconds: 1200),
+    this.script = translationScript,
+  });
 
   final Duration interval;
 
-  static const List<SignPrediction> script = [
+  /// The predictions to play, in order.
+  final List<SignPrediction> script;
+
+  /// Default script for Live Translation (15).
+  static const List<SignPrediction> translationScript = [
     SignPrediction(word: 'HELLO', confidence: 0.96),
     SignPrediction(word: 'HOW', confidence: 0.91),
     SignPrediction(word: 'ARE', confidence: 0.93),

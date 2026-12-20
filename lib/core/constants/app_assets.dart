@@ -35,7 +35,14 @@ abstract final class AppAssets {
   static const String avatarFrame = '$_translate/avatar_frame.png';
   static const String signHello = '$_translate/sign_hello.png';
 
+  // Flow 3
+  static const String _learning = 'assets/images/learning';
+  static const String quizFrame = '$_learning/quiz_frame.png';
+  static const String quizSignLetterA = '$_learning/quiz_sign_letter_a.png';
+
   static const List<String> all = [
+    quizFrame,
+    quizSignLetterA,
     sosGrid,
     wave,
     cardTranslate,
