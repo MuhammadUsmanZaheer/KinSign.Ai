@@ -65,6 +65,7 @@ flutter:
     - assets/images/auth/
     - assets/images/home/
     - assets/images/translate/
+    - assets/images/learning/
     - assets/icons/
     - assets/sign_clips/
     - assets/lessons/

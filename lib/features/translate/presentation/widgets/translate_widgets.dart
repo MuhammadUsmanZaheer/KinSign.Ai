@@ -51,7 +51,7 @@ class TranslateHeader extends StatelessWidget {
   const TranslateHeader({
     super.key,
     required this.section,
-    required this.onSkip,
+    this.onSkip,
     this.look = TranslateLook.nunito,
     this.showLogo = true,
     this.sectionIndent = 0,
@@ -60,7 +60,9 @@ class TranslateHeader extends StatelessWidget {
 
   /// e.g. "REAL-TIME TRANSLATION."
   final String section;
-  final VoidCallback onSkip;
+
+  /// Shows the "skip" link when set.
+  final VoidCallback? onSkip;
   final TranslateLook look;
   final bool showLogo;
   final double sectionIndent;
@@ -81,15 +83,16 @@ class TranslateHeader extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    TextLink(
-                      label: 'skip',
-                      onTap: onSkip,
-                      style: look.sans(
-                        outfit ? 13 : 15,
-                        weight: outfit ? FontWeight.w600 : FontWeight.w700,
-                        color: AppColors.ink,
+                    if (onSkip != null)
+                      TextLink(
+                        label: 'skip',
+                        onTap: onSkip!,
+                        style: look.sans(
+                          outfit ? 13 : 15,
+                          weight: outfit ? FontWeight.w600 : FontWeight.w700,
+                          color: AppColors.ink,
+                        ),
                       ),
-                    ),
                     Padding(
                       padding: EdgeInsets.only(left: outfit ? 26 : 28),
                       child: Text(

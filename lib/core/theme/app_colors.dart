@@ -119,4 +119,29 @@ abstract final class AppColors {
   static const Color phrasePurple = Color(0xFFD7C7EB);
   static const Color phraseGreen = Color(0xFFDCE7D6);
   static const Color liveDot = Color(0xFF3F7A45);
+
+  // Flow 3: Learning
+  /// Rust buttons and spaced-caps labels (START, RESUME LESSON, KINSIGN AI).
+  static const Color rust = Color(0xFFA55436);
+  static const Color apricot = Color(0xFFE8A97D);
+  static const Color courseAlphabet = Color(0xFFF9DEC9);
+  static const Color courseBlue = Color(0xFFDDEBF4);
+  static const Color iconTile = Color(0xFFF2E8DC);
+  static const Color videoBg = Color(0xFF2F2820);
+  static const Color videoChip = Color(0xFF493B32);
+  static const Color videoTrack = Color(0xFF675950);
+  static const Color quizOption = Color(0xFFE7DED9);
+  static const Color warnBg = Color(0xFFFFF4D6);
+  static const Color warnText = Color(0xFF7A6526);
+  static const Color resultBg = Color(0xFFE2DFDC);
+  static const Color masteryBg = Color(0xFFF3E6D5);
+  static const Color masteryGreen = Color(0xFFE7EBDD);
+  static const Color masteryBar = Color(0xFF6E835C);
+  static const Color badgeGold = Color(0xFFECD1A4);
+  static const Color badgeSage = Color(0xFFDADFCB);
+  static const Color badgeLockedBg = Color(0xFFF2EFE8);
+  static const Color mutedLocked = Color(0xFF7F7B70);
+  static const Color medalOuter = Color(0xFFF1DACC);
+  static const Color medalInner = Color(0xFFF9EDE1);
+  static const Color medalCheck = Color(0xFF94AD95);
 }

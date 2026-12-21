@@ -99,7 +99,7 @@ void main() {
     expect(find.text('HELLO, MISBAH'), findsOneWidget);
 
     await tap(tester, find.text('Learning Sign Language'));
-    expect(find.text('Learn PSL'), findsOneWidget);
+    expect(find.text('E-Learning Modules'), findsOneWidget);
 
     await tap(tester, find.text('Home'));
     await tap(tester, find.bySemanticsLabel(RegExp('^Emergency SOS\$')));
