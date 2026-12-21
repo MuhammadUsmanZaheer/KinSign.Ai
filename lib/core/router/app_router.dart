@@ -23,7 +23,10 @@ import '../../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../../features/onboarding/presentation/screens/welcome_screen.dart';
 import '../../features/profile_settings/presentation/screens/consent_screen.dart';
 import '../../features/profile_settings/presentation/screens/profile_screen.dart';
-import '../../features/sos/presentation/screens/sos_screen.dart';
+import '../../features/sos/presentation/screens/activate_sos_screen.dart';
+import '../../features/sos/presentation/screens/live_location_screen.dart';
+import '../../features/sos/presentation/screens/sos_sending_screen.dart';
+import '../../features/sos/presentation/screens/sos_settings_screen.dart';
 import '../../features/sos/presentation/screens/sos_setup_screen.dart';
 import '../../features/translate/domain/recognised_message.dart';
 import '../../features/translate/presentation/screens/face_to_face_screen.dart';
@@ -46,12 +49,17 @@ export 'app_routes.dart';
 ///   Home (08) | Translate (15/29) | Text to Sign (22) | Learn | Profile
 ///   15 -> Translate to Speech -> Review & Speak (31)
 ///   22 -> Face-to-face (30)
-///   Dashboard SOS card / icon -> SOS (Flow 4 placeholder)
+///   Dashboard SOS card / icon -> 21 Activate SOS (Flow 4)
 /// Pages pushed from the tabs (31, 30, SOS) cover the bottom bar.
 ///
 /// Flow 3: Learn tab (14) -> course (32) -> lesson (16) -> AI practice (33)
 ///   16 -> Next Lesson -> next 16, or the level quiz (20) after the last
 ///   20 -> 34 Quiz Result -> 19 Progress -> 18 Badge Detail
+///
+/// Flow 4: 21 Activate SOS -> swipe up -> 26 SOS Sending (5 s, Cancel -> 21)
+///   26 -> sent -> 27 Live Location -> I'm Safe -> Dashboard
+///   21 -> Manage contacts -> 17 SOS Settings -> Save -> back
+///   28 Guardian Home -> View Location -> 27 (guardian mode)
 final appRouterProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: AppRoutes.welcome,
@@ -155,7 +163,24 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.sos,
-        builder: (context, state) => const SosScreen(),
+        builder: (context, state) => const ActivateSosScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.sosSending,
+        builder: (context, state) => const SosSendingScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.sosLive,
+        builder: (context, state) => const LiveLocationScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.sosSettings,
+        builder: (context, state) => const SosSettingsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.guardianAlert,
+        builder: (context, state) =>
+            LiveLocationScreen(alertId: state.pathParameters['alertId']),
       ),
       GoRoute(
         path: AppRoutes.guardianHome,
