@@ -42,7 +42,14 @@ abstract final class AppRoutes {
       '/course/$courseId/quiz/result';
   static String badgePath(String badgeId) => '/badge/$badgeId';
 
-  // Placeholders for later flows
-  static const String sos = '/sos'; // Flow 4
-  static const String guardianHome = '/guardian-home'; // Flow 4
+  // Flow 4: Emergency SOS
+  static const String sos = '/sos'; // 21 Activate SOS
+  static const String sosSending = '/sos/sending'; // 26
+  static const String sosLive = '/sos/live'; // 27 (user)
+  static const String sosSettings = '/sos/settings'; // 17
+  static const String guardianHome = '/guardian-home'; // 28
+  static const String guardianAlert =
+      '/guardian/alert/:alertId'; // 27 (guardian)
+
+  static String guardianAlertPath(String alertId) => '/guardian/alert/$alertId';
 }

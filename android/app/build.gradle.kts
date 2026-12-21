@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "com.kinsign.kinsign_ai"
-    compileSdk = flutter.compileSdkVersion
+    // 37: permission_handler_android 14.2 (Flow 4 SOS) compiles against it.
+    // Only the SDK the code is checked against; minSdk/targetSdk are unchanged.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

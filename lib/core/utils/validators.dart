@@ -28,6 +28,28 @@ abstract final class Validators {
     return isPhone(value) ? null : 'Enter a valid phone number';
   }
 
+  /// Emergency contacts (SOS Settings): exactly 03XXXXXXXXX or +923XXXXXXXXX.
+  static final RegExp _contactPhone = RegExp(r'^(\+92|0)3\d{9}$');
+
+  /// Removes spaces and dashes, e.g. "0300-123 4567" -> "03001234567".
+  static String cleanPhone(String value) =>
+      value.replaceAll(RegExp(r'[\s-]'), '');
+
+  static String? contactPhone(String? value) {
+    if (value == null || value.trim().isEmpty) return 'Enter a phone number';
+    return _contactPhone.hasMatch(cleanPhone(value))
+        ? null
+        : 'Use 03XXXXXXXXX or +923XXXXXXXXX';
+  }
+
+  /// Guardian PIN: exactly 4 digits.
+  static String? pin(String? value) {
+    if (value == null || value.isEmpty) return 'Enter a 4-digit PIN';
+    return RegExp(r'^\d{4}$').hasMatch(value)
+        ? null
+        : 'The PIN must be 4 digits';
+  }
+
   static String? password(String? value) {
     if (value == null || value.isEmpty) return 'Enter your password';
     if (value.length < 8) return 'Password must be at least 8 characters';

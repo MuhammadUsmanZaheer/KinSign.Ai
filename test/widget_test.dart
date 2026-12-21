@@ -105,7 +105,7 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Guardian'));
     await tester.pumpAndSettle();
     await tapText(tester, 'Next');
-    expect(find.text('Guardian Home (Flow 4)'), findsOneWidget);
+    expect(find.text('HELLO, ABBU'), findsOneWidget);
   });
 
   testWidgets('SOS Setup allows at most 3 contacts', (tester) async {

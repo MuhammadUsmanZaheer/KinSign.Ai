@@ -40,7 +40,11 @@ abstract final class AppAssets {
   static const String quizFrame = '$_learning/quiz_frame.png';
   static const String quizSignLetterA = '$_learning/quiz_sign_letter_a.png';
 
+  // Flow 4
+  static const String sosSiren = 'assets/images/sos/siren.png';
+
   static const List<String> all = [
+    sosSiren,
     quizFrame,
     quizSignLetterA,
     sosGrid,

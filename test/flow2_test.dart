@@ -103,8 +103,9 @@ void main() {
 
     await tap(tester, find.text('Home'));
     await tap(tester, find.bySemanticsLabel(RegExp('^Emergency SOS\$')));
-    expect(find.textContaining('coming in Flow 4'), findsOneWidget);
-    await tap(tester, find.byTooltip('Back'));
+    expect(find.text('Activate SOS Alert'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
 
     await tap(tester, find.text('Live Sign Translation'));
     expect(find.text('Live Camera Feed'), findsOneWidget);
