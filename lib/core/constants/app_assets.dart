@@ -16,7 +16,39 @@ abstract final class AppAssets {
   static const String mascotBear = '$_auth/mascot_bear.png';
   static const String mascotYellow = '$_auth/mascot_yellow.png';
 
+  // Flow 2
+  static const String _home = 'assets/images/home';
+  static const String _translate = 'assets/images/translate';
+
+  static const String sosGrid = '$_home/sos_grid.png';
+  static const String wave = '$_home/wave.png';
+  static const String cardTranslate = '$_home/card_translate.png';
+  static const String cardLearning = '$_home/card_learning.png';
+  static const String cardSos = '$_home/card_sos.png';
+  static const String navHome = '$_home/nav_home.png';
+  static const String navVoice = '$_home/nav_voice.png';
+  static const String navText = '$_home/nav_text.png';
+  static const String navLearn = '$_home/nav_learn.png';
+  static const String navProfile = '$_home/nav_profile.png';
+
+  static const String translateHands = '$_translate/hands.png';
+  static const String avatarFrame = '$_translate/avatar_frame.png';
+  static const String signHello = '$_translate/sign_hello.png';
+
   static const List<String> all = [
+    sosGrid,
+    wave,
+    cardTranslate,
+    cardLearning,
+    cardSos,
+    navHome,
+    navVoice,
+    navText,
+    navLearn,
+    navProfile,
+    translateHands,
+    avatarFrame,
+    signHello,
     welcomeIllustration,
     welcomeSparkle,
     onboarding1,

@@ -87,7 +87,7 @@ void main() {
     expect(find.text('Set Your Emergency\nGuardian'), findsOneWidget);
 
     await tapText(tester, 'Save Guardian & Continue');
-    expect(find.text('Dashboard (Flow 2)'), findsOneWidget);
+    expect(find.text('What would you like to do today?'), findsOneWidget);
   });
 
   testWidgets('Guardian role goes to Guardian Home', (tester) async {

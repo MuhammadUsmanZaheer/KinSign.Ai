@@ -63,12 +63,14 @@ flutter:
     - assets/images/
     - assets/images/onboarding/
     - assets/images/auth/
+    - assets/images/home/
+    - assets/images/translate/
     - assets/icons/
     - assets/sign_clips/
     - assets/lessons/
     - assets/models/
 
-  # Bundled so the app works offline. All three are under the SIL Open Font
+  # Bundled so the app works offline. All are under the SIL Open Font
   # License (licences in assets/fonts/OFL-*.txt).
   fonts:
     - family: Nunito
@@ -100,6 +102,18 @@ flutter:
           weight: 700
         - asset: assets/fonts/Outfit-800.ttf
           weight: 800
+    - family: RobotoMono
+      fonts:
+        - asset: assets/fonts/RobotoMono-500.ttf
+          weight: 500
+        - asset: assets/fonts/RobotoMono-700.ttf
+          weight: 700
+    # Free look-alike of Courier New (which cannot be bundled).
+    - family: CourierPrime
+      fonts:
+        - asset: assets/fonts/CourierPrime-400.ttf
+        - asset: assets/fonts/CourierPrime-700.ttf
+          weight: 700
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

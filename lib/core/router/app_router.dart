@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -6,12 +7,21 @@ import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/select_role_screen.dart';
 import '../../features/auth/presentation/screens/sign_in_screen.dart';
 import '../../features/contacts/presentation/screens/guardian_setup_screen.dart';
-import '../../features/home/presentation/guardian_home_screen.dart';
-import '../../features/home/presentation/home_screen.dart';
+import '../../features/home/presentation/screens/guardian_home_screen.dart';
+import '../../features/home/presentation/screens/home_screen.dart';
+import '../../features/home/presentation/screens/main_shell.dart';
+import '../../features/learning/presentation/screens/learn_screen.dart';
 import '../../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../../features/onboarding/presentation/screens/welcome_screen.dart';
 import '../../features/profile_settings/presentation/screens/consent_screen.dart';
+import '../../features/profile_settings/presentation/screens/profile_screen.dart';
+import '../../features/sos/presentation/screens/sos_screen.dart';
 import '../../features/sos/presentation/screens/sos_setup_screen.dart';
+import '../../features/translate/domain/recognised_message.dart';
+import '../../features/translate/presentation/screens/face_to_face_screen.dart';
+import '../../features/translate/presentation/screens/live_translation_screen.dart';
+import '../../features/translate/presentation/screens/review_speak_screen.dart';
+import '../../features/translate/presentation/screens/text_to_sign_screen.dart';
 import 'app_routes.dart';
 
 export 'app_routes.dart';
@@ -23,6 +33,13 @@ export 'app_routes.dart';
 ///   Create Account -> Select Role
 ///   Select Role (Deaf/Mute) -> Consent -> SOS Setup -> Guardian Setup -> Dashboard
 ///   Select Role (Guardian)  -> Guardian Home
+///
+/// Flow 2: the Dashboard opens a shell with a bottom bar:
+///   Home (08) | Translate (15/29) | Text to Sign (22) | Learn | Profile
+///   15 -> Translate to Speech -> Review & Speak (31)
+///   22 -> Face-to-face (30)
+///   Dashboard SOS card / icon -> SOS (Flow 4 placeholder)
+/// Pages pushed from the tabs (31, 30, SOS) cover the bottom bar.
 final appRouterProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: AppRoutes.welcome,
@@ -63,9 +80,28 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.guardianSetup,
         builder: (context, state) => const GuardianSetupScreen(),
       ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => MainShell(navigationShell: shell),
+        branches: [
+          _tab(AppRoutes.dashboard, const HomeScreen()),
+          _tab(AppRoutes.translate, const LiveTranslationScreen()),
+          _tab(AppRoutes.textToSign, const TextToSignScreen()),
+          _tab(AppRoutes.learn, const LearnScreen()),
+          _tab(AppRoutes.profile, const ProfileScreen()),
+        ],
+      ),
       GoRoute(
-        path: AppRoutes.dashboard,
-        builder: (context, state) => const HomeScreen(),
+        path: AppRoutes.reviewSpeak,
+        builder: (context, state) =>
+            ReviewSpeakScreen(message: state.extra as RecognisedMessage?),
+      ),
+      GoRoute(
+        path: AppRoutes.faceToFace,
+        builder: (context, state) => const FaceToFaceScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.sos,
+        builder: (context, state) => const SosScreen(),
       ),
       GoRoute(
         path: AppRoutes.guardianHome,
@@ -76,3 +112,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
+
+StatefulShellBranch _tab(String path, Widget screen) => StatefulShellBranch(
+  routes: [GoRoute(path: path, builder: (context, state) => screen)],
+);

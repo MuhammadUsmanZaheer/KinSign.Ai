@@ -97,4 +97,26 @@ abstract final class AppColors {
   static const Color editBg = Color(0xFFF9EEE8);
   static const Color editText = Color(0xFF85513C);
   static const Color phoneIcon = Color(0xFF9A6A53);
+
+  // Flow 2: Dashboard
+  /// "KinSign AI  DASHBOARD" header.
+  static const Color headerNavy = Color(0xFF3B4F69);
+  static const Color cardLearning = Color(0xFFA2C6D2);
+  static const Color cardSos = Color(0xFFAF9ED4);
+  static const Color navBar = Color(0xFFE1B8B6);
+
+  // Flow 2: Translate screens
+  static const Color cameraBg = Color(0xFFD9D5D2);
+  static const Color cameraIcon = Color(0xFF575757);
+
+  /// Brown header strip of the "Translated Text" / "Recognised" cards.
+  static const Color panelHeader = Color(0xFF817069);
+  static const Color panelGrey = Color(0xFFF3F2F0);
+  static const Color landmark = Color(0xFF5C7A8E);
+  static const Color chipBg = Color(0xFFF0EDE8);
+  static const Color chipBorder = Color(0xFFE5DDD5);
+  static const Color fieldBorderAccent = Color(0xFFD9957F);
+  static const Color phrasePurple = Color(0xFFD7C7EB);
+  static const Color phraseGreen = Color(0xFFDCE7D6);
+  static const Color liveDot = Color(0xFF3F7A45);
 }
