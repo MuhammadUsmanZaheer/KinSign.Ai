@@ -52,4 +52,12 @@ abstract final class AppRoutes {
       '/guardian/alert/:alertId'; // 27 (guardian)
 
   static String guardianAlertPath(String alertId) => '/guardian/alert/$alertId';
+
+  // Flow 5: Profile and Settings (pages pushed over the Profile tab)
+  static const String editProfile = '/edit-profile'; // 11
+  static const String learningHistory = '/learning-history'; // 10
+  static const String appSettings = '/app-settings'; // 12
+
+  /// 11 scrolled to its Help & Support section.
+  static const String helpSupport = '/edit-profile?section=help';
 }
