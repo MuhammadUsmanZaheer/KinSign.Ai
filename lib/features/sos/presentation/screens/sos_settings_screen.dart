@@ -11,6 +11,7 @@ import '../../../../core/utils/validators.dart';
 import '../../../../shared/widgets/ks_button.dart';
 import '../../../contacts/domain/contacts_repository.dart';
 import '../../../contacts/domain/guardian.dart';
+import '../../../contacts/presentation/widgets/contact_sheet.dart';
 import '../../data/device_sos_services.dart';
 import '../../domain/sos_settings.dart';
 import '../providers/sos_providers.dart';
@@ -91,12 +92,12 @@ class _SosSettingsScreenState extends ConsumerState<SosSettingsScreen> {
   }
 
   Future<void> _editContact([int? index]) async {
-    final result = await showModalBottomSheet<_ContactEdit>(
+    final result = await showModalBottomSheet<ContactEdit>(
       context: context,
       isScrollControlled: true,
       backgroundColor: AppColors.cream,
       builder: (context) =>
-          _ContactSheet(initial: index == null ? null : _contacts[index]),
+          ContactSheet(initial: index == null ? null : _contacts[index]),
     );
     if (result == null) return;
     setState(() {
@@ -681,81 +682,6 @@ class _ListRow extends StatelessWidget {
   }
 }
 
-class _ContactEdit {
-  const _ContactEdit.save(this.guardian) : remove = false;
-  const _ContactEdit.remove() : guardian = null, remove = true;
-
-  final Guardian? guardian;
-  final bool remove;
-}
-
-class _ContactSheet extends StatefulWidget {
-  const _ContactSheet({this.initial});
-
-  final Guardian? initial;
-
-  @override
-  State<_ContactSheet> createState() => _ContactSheetState();
-}
-
-class _ContactSheetState extends State<_ContactSheet> {
-  final _form = GlobalKey<FormState>();
-  late final _name = TextEditingController(text: widget.initial?.name);
-  late final _phone = TextEditingController(text: widget.initial?.phone);
-
-  @override
-  void dispose() {
-    _name.dispose();
-    _phone.dispose();
-    super.dispose();
-  }
-
-  void _submit() {
-    if (!_form.currentState!.validate()) return;
-    Navigator.pop(
-      context,
-      _ContactEdit.save(
-        Guardian(
-          name: _name.text.trim(),
-          phone: Validators.cleanPhone(_phone.text),
-        ),
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return _Sheet(
-      title: widget.initial == null ? 'Add contact' : 'Edit contact',
-      formKey: _form,
-      fields: [
-        TextFormField(
-          controller: _name,
-          autofocus: true,
-          textCapitalization: TextCapitalization.words,
-          decoration: const InputDecoration(labelText: 'Name'),
-          validator: (v) => Validators.required(v, field: 'Name'),
-        ),
-        const SizedBox(height: 12),
-        TextFormField(
-          controller: _phone,
-          keyboardType: TextInputType.phone,
-          decoration: const InputDecoration(
-            labelText: 'Phone',
-            hintText: '03XXXXXXXXX or +923XXXXXXXXX',
-          ),
-          validator: Validators.contactPhone,
-          onFieldSubmitted: (_) => _submit(),
-        ),
-      ],
-      onSave: _submit,
-      onRemove: widget.initial == null
-          ? null
-          : () => Navigator.pop(context, const _ContactEdit.remove()),
-    );
-  }
-}
-
 class _NumberSheet extends StatefulWidget {
   const _NumberSheet({required this.initial});
 
@@ -783,7 +709,7 @@ class _NumberSheetState extends State<_NumberSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return _Sheet(
+    return EditSheet(
       title: 'Edit ${widget.initial.label}',
       formKey: _form,
       fields: [
@@ -800,73 +726,6 @@ class _NumberSheetState extends State<_NumberSheet> {
         ),
       ],
       onSave: _submit,
-    );
-  }
-}
-
-class _Sheet extends StatelessWidget {
-  const _Sheet({
-    required this.title,
-    required this.formKey,
-    required this.fields,
-    required this.onSave,
-    this.onRemove,
-  });
-
-  final String title;
-  final GlobalKey<FormState> formKey;
-  final List<Widget> fields;
-  final VoidCallback onSave;
-  final VoidCallback? onRemove;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-        24,
-        24,
-        24,
-        24 + MediaQuery.viewInsetsOf(context).bottom,
-      ),
-      child: Form(
-        key: formKey,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(title, style: AppText.inter(19, weight: FontWeight.w700)),
-            const SizedBox(height: 12),
-            ...fields,
-            const SizedBox(height: 20),
-            Row(
-              children: [
-                if (onRemove != null)
-                  TextButton(
-                    onPressed: onRemove,
-                    style: TextButton.styleFrom(
-                      foregroundColor: AppColors.sosRedDark,
-                    ),
-                    child: const Text('Remove'),
-                  ),
-                const Spacer(),
-                TextButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: const Text('Back'),
-                ),
-                const SizedBox(width: 8),
-                FilledButton(
-                  onPressed: onSave,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.terracotta,
-                    foregroundColor: AppColors.brownDeep,
-                  ),
-                  child: const Text('Done'),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

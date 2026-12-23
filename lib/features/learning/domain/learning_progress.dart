@@ -10,6 +10,7 @@ class LearningProgress {
     this.lastQuiz = const {},
     this.practice = const {},
     this.points = 0,
+    this.completedAt = const {},
   });
 
   /// Finished lessons: course id -> lesson id -> best practice score (%),
@@ -32,6 +33,10 @@ class LearningProgress {
   final Map<String, int> practice;
 
   final int points;
+
+  /// When each lesson was first finished, by lesson id (09/10 history,
+  /// streak).
+  final Map<String, DateTime> completedAt;
 
   // ----- Reading -----
 
@@ -77,6 +82,7 @@ class LearningProgress {
     Map<String, QuizResult>? lastQuiz,
     Map<String, int>? practice,
     int? points,
+    Map<String, DateTime>? completedAt,
   }) => LearningProgress(
     done: done ?? this.done,
     positions: positions ?? this.positions,
@@ -85,10 +91,11 @@ class LearningProgress {
     lastQuiz: lastQuiz ?? this.lastQuiz,
     practice: practice ?? this.practice,
     points: points ?? this.points,
+    completedAt: completedAt ?? this.completedAt,
   );
 
   /// Marks [l] finished, keeping the best practice score.
-  LearningProgress complete(Course c, Lesson l) {
+  LearningProgress complete(Course c, Lesson l, {DateTime? at}) {
     final score = practice[l.id];
     final old = scoreOf(c, l);
     final best = old == null
@@ -100,6 +107,9 @@ class LearningProgress {
         c.id: {...?done[c.id], l.id: best},
       },
       positions: {...positions}..remove(l.id),
+      completedAt: completedAt.containsKey(l.id)
+          ? completedAt
+          : {...completedAt, l.id: at ?? DateTime.now()},
     );
   }
 
