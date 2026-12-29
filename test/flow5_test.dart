@@ -62,6 +62,8 @@ Future<Harness> pump(
     ],
   );
   addTearDown(container.dispose);
+  // With phone storage nobody is signed in yet: sign in as the demo user.
+  container.read(sessionProvider.notifier).signIn('');
   await tester.pumpWidget(
     UncontrolledProviderScope(container: container, child: const KinSignApp()),
   );

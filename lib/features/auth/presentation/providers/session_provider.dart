@@ -1,14 +1,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/storage/preferences.dart';
 import '../../../../core/utils/validators.dart';
+import '../../data/session_store.dart';
 import '../../domain/app_user.dart';
 import '../../domain/user_role.dart';
 
-/// The signed-in user, or null after Log Out.
+/// The signed-in user, or null when nobody is signed in.
 ///
-/// TODO(auth): back this with Firebase Auth + users/{uid}. Until then it
-/// starts signed in as the demo user, and Flow 1 sign-up / Select Role
-/// update it in memory.
+/// On the phone it is saved (see [SessionStore]) on every change and loaded
+/// at start, so the user stays signed in until Log Out or the app is
+/// deleted. Without phone storage (tests) it starts as the demo user.
+///
+/// TODO(auth): back this with Firebase Auth + users/{uid}.
 final sessionProvider = NotifierProvider<SessionNotifier, AppUser?>(
   SessionNotifier.new,
 );
@@ -20,16 +24,34 @@ class SessionNotifier extends Notifier<AppUser?> {
     role: UserRole.deaf,
   );
 
-  int _nextId = 1;
+  SessionStore? get _store {
+    final prefs = ref.read(sharedPreferencesProvider);
+    return prefs == null ? null : SessionStore(prefs);
+  }
+
+  /// True when a signed-in user was loaded from the phone at start.
+  bool restored = false;
 
   @override
-  AppUser? build() => demo;
+  AppUser? build() {
+    final store = _store;
+    if (store == null) return demo;
+    final saved = store.load();
+    restored = saved != null;
+    return saved;
+  }
+
+  @override
+  set state(AppUser? value) {
+    super.state = value;
+    _store?.save(value);
+  }
 
   /// 06 Create Account. [id] is the email or phone they typed.
   void signUp({required String name, required String id}) {
     final email = Validators.isEmail(id) ? id.trim() : '';
     state = AppUser(
-      id: 'user-${_nextId++}',
+      id: 'user-${DateTime.now().millisecondsSinceEpoch}',
       name: name.trim(),
       role: UserRole.deaf,
       email: email,
@@ -42,6 +64,9 @@ class SessionNotifier extends Notifier<AppUser?> {
 
   /// 05 Sign In. Without a backend, signing in restores the demo user.
   void signIn(String id) => state ??= demo;
+
+  /// "Skip" on Flow 1 screens: carry on as the demo user.
+  void skip() => state ??= demo;
 
   void update(AppUser user) => state = user;
 

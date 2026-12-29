@@ -2,6 +2,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/auth/domain/user_role.dart';
+import '../../features/auth/presentation/providers/session_provider.dart';
 import '../../features/auth/presentation/screens/create_account_screen.dart';
 import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/select_role_screen.dart';
@@ -42,6 +44,9 @@ export 'app_routes.dart';
 
 /// Provides the app's [GoRouter].
 ///
+/// Start: a user saved on the phone opens Home (Guardian Home for
+/// guardians); otherwise the app opens Welcome. Log Out clears it.
+///
 /// Flow 1 (see docs): Welcome -> Onboarding x3 -> Sign In
 ///   Sign In -> Forgot Password | Create Account | Dashboard
 ///   Create Account -> Select Role
@@ -65,7 +70,7 @@ export 'app_routes.dart';
 ///   28 Guardian Home -> View Location -> 27 (guardian mode)
 final appRouterProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
-    initialLocation: AppRoutes.welcome,
+    initialLocation: _startLocation(ref),
     routes: [
       GoRoute(
         path: AppRoutes.welcome,
@@ -209,6 +214,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
+
+/// Where the app opens: Home when a signed-in user was saved on the phone
+/// (Guardian Home for guardians), otherwise Welcome.
+String _startLocation(Ref ref) {
+  final user = ref.read(sessionProvider);
+  if (!ref.read(sessionProvider.notifier).restored || user == null) {
+    return AppRoutes.welcome;
+  }
+  return user.role == UserRole.guardian
+      ? AppRoutes.guardianHome
+      : AppRoutes.dashboard;
+}
 
 StatefulShellBranch _tab(String path, Widget screen) => StatefulShellBranch(
   routes: [GoRoute(path: path, builder: (context, state) => screen)],

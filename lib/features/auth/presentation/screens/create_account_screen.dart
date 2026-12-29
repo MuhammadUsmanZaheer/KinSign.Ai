@@ -33,12 +33,22 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     super.dispose();
   }
 
+  /// Skip: use the app as the demo user (stays signed in).
+  void _skip() {
+    ProviderScope.containerOf(
+      context,
+      listen: false,
+    ).read(sessionProvider.notifier).skip();
+    context.go(AppRoutes.dashboard);
+  }
+
   void _create() {
     if (!_formKey.currentState!.validate()) return;
     // TODO(auth): create the account with Firebase Auth.
-    ProviderScope.containerOf(context, listen: false)
-        .read(sessionProvider.notifier)
-        .signUp(name: _name.text, id: _id.text);
+    ProviderScope.containerOf(
+      context,
+      listen: false,
+    ).read(sessionProvider.notifier).signUp(name: _name.text, id: _id.text);
     context.push(AppRoutes.selectRole);
   }
 
@@ -61,7 +71,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(40, 0, 29, 0),
-                child: AuthSkip(onTap: () => context.go(AppRoutes.dashboard)),
+                child: AuthSkip(onTap: _skip),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 29),
