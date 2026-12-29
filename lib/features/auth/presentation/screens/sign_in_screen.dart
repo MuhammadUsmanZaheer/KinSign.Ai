@@ -33,6 +33,15 @@ class _SignInScreenState extends State<SignInScreen> {
     super.dispose();
   }
 
+  /// Skip: use the app as the demo user (stays signed in).
+  void _skip() {
+    ProviderScope.containerOf(
+      context,
+      listen: false,
+    ).read(sessionProvider.notifier).skip();
+    context.go(AppRoutes.dashboard);
+  }
+
   void _signIn() {
     if (!_formKey.currentState!.validate()) return;
     // TODO(auth): sign in with Firebase Auth, then route by the user's role.
@@ -54,7 +63,7 @@ class _SignInScreenState extends State<SignInScreen> {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(32, 0, 29, 0),
-                child: AuthSkip(onTap: () => context.go(AppRoutes.dashboard)),
+                child: AuthSkip(onTap: _skip),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 29),

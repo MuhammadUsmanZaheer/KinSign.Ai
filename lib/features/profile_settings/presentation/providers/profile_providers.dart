@@ -3,17 +3,15 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:printing/printing.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../core/storage/preferences.dart';
 import '../../../learning/presentation/providers/learning_providers.dart';
 import '../../data/app_settings_store.dart';
 import '../../domain/app_settings.dart';
 import '../../domain/learning_summary.dart';
 
-/// Set in main() once SharedPreferences has loaded. Null (tests) = settings
-/// live in memory only.
-final sharedPreferencesProvider = Provider<SharedPreferences?>((ref) => null);
+export '../../../../core/storage/preferences.dart';
 
 final appSettingsProvider = NotifierProvider<AppSettingsNotifier, AppSettings>(
   AppSettingsNotifier.new,
