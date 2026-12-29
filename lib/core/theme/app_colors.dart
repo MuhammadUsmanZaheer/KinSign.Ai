@@ -97,4 +97,78 @@ abstract final class AppColors {
   static const Color editBg = Color(0xFFF9EEE8);
   static const Color editText = Color(0xFF85513C);
   static const Color phoneIcon = Color(0xFF9A6A53);
+
+  // Flow 2: Dashboard
+  /// "KinSign AI  DASHBOARD" header.
+  static const Color headerNavy = Color(0xFF3B4F69);
+  static const Color cardLearning = Color(0xFFA2C6D2);
+  static const Color cardSos = Color(0xFFAF9ED4);
+  static const Color navBar = Color(0xFFE1B8B6);
+
+  // Flow 2: Translate screens
+  static const Color cameraBg = Color(0xFFD9D5D2);
+  static const Color cameraIcon = Color(0xFF575757);
+
+  /// Brown header strip of the "Translated Text" / "Recognised" cards.
+  static const Color panelHeader = Color(0xFF817069);
+  static const Color panelGrey = Color(0xFFF3F2F0);
+  static const Color landmark = Color(0xFF5C7A8E);
+  static const Color chipBg = Color(0xFFF0EDE8);
+  static const Color chipBorder = Color(0xFFE5DDD5);
+  static const Color fieldBorderAccent = Color(0xFFD9957F);
+  static const Color phrasePurple = Color(0xFFD7C7EB);
+  static const Color phraseGreen = Color(0xFFDCE7D6);
+  static const Color liveDot = Color(0xFF3F7A45);
+
+  // Flow 3: Learning
+  /// Rust buttons and spaced-caps labels (START, RESUME LESSON, KINSIGN AI).
+  static const Color rust = Color(0xFFA55436);
+  static const Color apricot = Color(0xFFE8A97D);
+  static const Color courseAlphabet = Color(0xFFF9DEC9);
+  static const Color courseBlue = Color(0xFFDDEBF4);
+  static const Color iconTile = Color(0xFFF2E8DC);
+  static const Color videoBg = Color(0xFF2F2820);
+  static const Color videoChip = Color(0xFF493B32);
+  static const Color videoTrack = Color(0xFF675950);
+  static const Color quizOption = Color(0xFFE7DED9);
+  static const Color warnBg = Color(0xFFFFF4D6);
+  static const Color warnText = Color(0xFF7A6526);
+  static const Color resultBg = Color(0xFFE2DFDC);
+  static const Color masteryBg = Color(0xFFF3E6D5);
+  static const Color masteryGreen = Color(0xFFE7EBDD);
+  static const Color masteryBar = Color(0xFF6E835C);
+  static const Color badgeGold = Color(0xFFECD1A4);
+  static const Color badgeSage = Color(0xFFDADFCB);
+  static const Color badgeLockedBg = Color(0xFFF2EFE8);
+  static const Color mutedLocked = Color(0xFF7F7B70);
+  static const Color medalOuter = Color(0xFFF1DACC);
+  static const Color medalInner = Color(0xFFF9EDE1);
+  static const Color medalCheck = Color(0xFF94AD95);
+
+  // Flow 4: Emergency SOS
+  /// Grey panel behind the siren (21) and the countdown (26).
+  static const Color sosPanel = Color(0xFFC5CDD2);
+
+  /// Red for white text, buttons and red text on white. The design red
+  /// ([sosRed]) only reaches 4.2:1 with white; this one passes 4.5:1 (5.4:1).
+  static const Color sosRedDark = Color(0xFFC62F3B);
+
+  /// Countdown ring track.
+  static const Color sosRingTrack = Color(0xFFE6DFDA);
+
+  /// History check mark on 21 (the design's green emoji box).
+  static const Color sosCheck = Color(0xFF3FAF4C);
+  static const Color mapLand = Color(0xFFEDE7DE);
+  static const Color mapPark = Color(0xFFDCE9D5);
+  static const Color mapHalo = Color(0x55F07A88);
+  static const Color mapTrail = Color(0xFF5C6E7E);
+
+  /// Dark green label on the "I'm Safe" button.
+  static const Color safeText = Color(0xFF22401E);
+
+  /// Stat tiles on the guardian's blue learning card (28).
+  static const Color guardianTile = Color(0xFFE3EDF2);
+
+  /// "Show emergency numbers" switch on 17.
+  static const Color toggleBlue = Color(0xFF4A8BD0);
 }

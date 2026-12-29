@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/router/app_routes.dart';
@@ -7,6 +8,7 @@ import '../../../../core/theme/app_text.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../shared/widgets/ks_screen.dart';
 import '../../../../shared/widgets/link_text.dart';
+import '../providers/session_provider.dart';
 import '../widgets/auth_widgets.dart';
 
 /// 05 Sign In.
@@ -31,9 +33,22 @@ class _SignInScreenState extends State<SignInScreen> {
     super.dispose();
   }
 
+  /// Skip: use the app as the demo user (stays signed in).
+  void _skip() {
+    ProviderScope.containerOf(
+      context,
+      listen: false,
+    ).read(sessionProvider.notifier).skip();
+    context.go(AppRoutes.dashboard);
+  }
+
   void _signIn() {
     if (!_formKey.currentState!.validate()) return;
     // TODO(auth): sign in with Firebase Auth, then route by the user's role.
+    ProviderScope.containerOf(
+      context,
+      listen: false,
+    ).read(sessionProvider.notifier).signIn(_id.text);
     context.go(AppRoutes.dashboard);
   }
 
@@ -48,7 +63,7 @@ class _SignInScreenState extends State<SignInScreen> {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(32, 0, 29, 0),
-                child: AuthSkip(onTap: () => context.go(AppRoutes.dashboard)),
+                child: AuthSkip(onTap: _skip),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 29),

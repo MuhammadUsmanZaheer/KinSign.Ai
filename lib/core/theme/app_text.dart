@@ -7,6 +7,8 @@ abstract final class AppFonts {
   static const String nunito = 'Nunito';
   static const String inter = 'Inter';
   static const String outfit = 'Outfit';
+  static const String robotoMono = 'RobotoMono';
+  static const String courier = 'CourierPrime';
 }
 
 /// Text style helpers. The designs mix three fonts, so each screen picks the
@@ -61,6 +63,40 @@ abstract final class AppText {
     height,
     letterSpacing,
     decoration,
+  );
+
+  /// Monospace labels on the Live Translation and Text to Sign designs.
+  static TextStyle robotoMono(
+    double size, {
+    FontWeight weight = FontWeight.w500,
+    Color color = AppColors.slate,
+    double? height,
+    double? letterSpacing,
+  }) => _style(
+    AppFonts.robotoMono,
+    size,
+    weight,
+    color,
+    height,
+    letterSpacing,
+    null,
+  );
+
+  /// Typewriter labels on the Sign Again, Review and Face-to-Face designs.
+  static TextStyle courier(
+    double size, {
+    FontWeight weight = FontWeight.w400,
+    Color color = AppColors.slate,
+    double? height,
+    double? letterSpacing,
+  }) => _style(
+    AppFonts.courier,
+    size,
+    weight,
+    color,
+    height,
+    letterSpacing,
+    null,
   );
 
   static TextStyle _style(

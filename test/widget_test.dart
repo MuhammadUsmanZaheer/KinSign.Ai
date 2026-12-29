@@ -87,7 +87,7 @@ void main() {
     expect(find.text('Set Your Emergency\nGuardian'), findsOneWidget);
 
     await tapText(tester, 'Save Guardian & Continue');
-    expect(find.text('Dashboard (Flow 2)'), findsOneWidget);
+    expect(find.text('What would you like to do today?'), findsOneWidget);
   });
 
   testWidgets('Guardian role goes to Guardian Home', (tester) async {
@@ -105,7 +105,7 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Guardian'));
     await tester.pumpAndSettle();
     await tapText(tester, 'Next');
-    expect(find.text('Guardian Home (Flow 4)'), findsOneWidget);
+    expect(find.text('HELLO, ABBU'), findsOneWidget);
   });
 
   testWidgets('SOS Setup allows at most 3 contacts', (tester) async {
