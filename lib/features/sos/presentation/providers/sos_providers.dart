@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../auth/presentation/providers/session_provider.dart';
 import '../../../contacts/data/mock_contacts_repository.dart';
 import '../../../contacts/domain/contacts_repository.dart';
 import '../../../contacts/domain/guardian.dart';
@@ -15,13 +16,14 @@ import '../../domain/sos_settings.dart';
 // ---------------------------------------------------------------- services
 // Mocks are used until Firebase and the backend exist (see .env.example).
 
-/// The signed-in user. TODO(auth): read it from FirebaseAuth.
-final currentUserProvider = Provider<({String id, String name})>(
-  (ref) => (
-    id: MockAlertRepository.demoUserId,
-    name: MockAlertRepository.demoUserName,
-  ),
-);
+/// The signed-in user (from the auth session; the demo user when signed out).
+final currentUserProvider = Provider<({String id, String name})>((ref) {
+  final user = ref.watch(sessionProvider);
+  return (
+    id: user?.id ?? MockAlertRepository.demoUserId,
+    name: user?.name ?? MockAlertRepository.demoUserName,
+  );
+});
 
 /// The signed-in guardian (28). TODO(auth): read it from FirebaseAuth.
 final currentGuardianProvider = Provider<String>((ref) => 'Abbu');

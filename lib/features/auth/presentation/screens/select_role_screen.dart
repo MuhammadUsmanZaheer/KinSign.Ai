@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_assets.dart';
@@ -10,6 +11,7 @@ import '../../../../shared/widgets/ks_screen.dart';
 import '../../../../shared/widgets/ks_text_field.dart';
 import '../../../../shared/widgets/link_text.dart';
 import '../../domain/user_role.dart';
+import '../providers/session_provider.dart';
 
 /// 07 Select Role.
 /// Deaf / Mute -> 25 Consent. Guardian -> 28 Guardian Home (Flow 4).
@@ -35,7 +37,11 @@ class _SelectRoleScreenState extends State<SelectRoleScreen> {
   void _next() {
     final role = _role;
     if (role == null) return;
-    // TODO(auth): save the role to the user's profile.
+    // TODO(auth): save the role to the user's profile in Firestore.
+    ProviderScope.containerOf(
+      context,
+      listen: false,
+    ).read(sessionProvider.notifier).setRole(role);
     if (role.isGuardian) {
       context.go(AppRoutes.guardianHome);
     } else {

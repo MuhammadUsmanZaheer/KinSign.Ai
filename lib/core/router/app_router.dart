@@ -21,7 +21,10 @@ import '../../features/learning/presentation/screens/quiz_result_screen.dart';
 import '../../features/learning/presentation/screens/quiz_screen.dart';
 import '../../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../../features/onboarding/presentation/screens/welcome_screen.dart';
+import '../../features/profile_settings/presentation/screens/app_settings_screen.dart';
 import '../../features/profile_settings/presentation/screens/consent_screen.dart';
+import '../../features/profile_settings/presentation/screens/edit_profile_screen.dart';
+import '../../features/profile_settings/presentation/screens/learning_history_screen.dart';
 import '../../features/profile_settings/presentation/screens/profile_screen.dart';
 import '../../features/sos/presentation/screens/activate_sos_screen.dart';
 import '../../features/sos/presentation/screens/live_location_screen.dart';
@@ -185,6 +188,21 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.guardianHome,
         builder: (context, state) => const GuardianHomeScreen(),
+      ),
+      // Flow 5: Profile and Settings
+      GoRoute(
+        path: AppRoutes.editProfile,
+        builder: (context, state) => EditProfileScreen(
+          showHelp: state.uri.queryParameters['section'] == 'help',
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.learningHistory,
+        builder: (context, state) => const LearningHistoryScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.appSettings,
+        builder: (context, state) => const AppSettingsScreen(),
       ),
     ],
   );

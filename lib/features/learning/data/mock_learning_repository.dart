@@ -28,6 +28,10 @@ class MockLearningRepository implements LearningRepository {
       BadgeIds.alphabetAce: DateTime(2026, 11, 14),
       BadgeIds.firstSteps: DateTime(2026, 11, 12),
     },
+    completedAt: {
+      'alphabet-1': DateTime(2026, 11, 12, 16, 30),
+      'alphabet-2': DateTime(2026, 11, 14, 18, 15),
+    },
   );
 
   @override

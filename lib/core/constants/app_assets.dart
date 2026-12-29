@@ -43,7 +43,12 @@ abstract final class AppAssets {
   // Flow 4
   static const String sosSiren = 'assets/images/sos/siren.png';
 
+  // Flow 5
+  /// Demo user's photo (cropped from the 09 Profile design).
+  static const String profileDemoPhoto = 'assets/images/profile/demo_photo.png';
+
   static const List<String> all = [
+    profileDemoPhoto,
     sosSiren,
     quizFrame,
     quizSignLetterA,

@@ -10,6 +10,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text.dart';
 import '../../../../shared/widgets/ks_button.dart';
 import '../../../../shared/widgets/ks_screen.dart';
+import '../../../profile_settings/presentation/providers/profile_providers.dart';
 import '../../domain/recognised_message.dart';
 import '../../domain/sign_prediction.dart';
 import '../providers/translate_providers.dart';
@@ -123,6 +124,20 @@ class _LiveTranslationScreenState extends ConsumerState<LiveTranslationScreen> {
     return opening.any(questionWords.contains) ? '$s?' : s;
   }
 
+  /// "Translate to Speech": opens 31 Review & Speak, or speaks straight
+  /// away when "Review text before speaking" is off in 12 App Settings.
+  Future<void> _translateToSpeech() async {
+    if (ref.read(appSettingsProvider).reviewBeforeSpeaking) {
+      return _openReview();
+    }
+    final text = _sentence;
+    setState(() {
+      _words.clear();
+      _last = null;
+    });
+    await ref.read(textToSpeechProvider).speak(text);
+  }
+
   Future<void> _openReview() async {
     _reviewing = true;
     _stopCamera();
@@ -227,7 +242,7 @@ class _LiveTranslationScreenState extends ConsumerState<LiveTranslationScreen> {
             child: unsure == null
                 ? KsButton(
                     label: 'Translate to Speech',
-                    onPressed: _words.isEmpty ? null : _openReview,
+                    onPressed: _words.isEmpty ? null : _translateToSpeech,
                     color: AppColors.peach,
                     height: 60,
                     textStyle: AppText.nunito(
